@@ -1,4 +1,4 @@
-const CACHE_NAME = 'generus-dexsel-v2';
+const CACHE_NAME = 'generus-dexsel-v3-20261201';
 const ASSETS = [
   './',
   './index.html',
