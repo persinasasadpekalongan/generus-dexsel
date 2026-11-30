@@ -202,6 +202,22 @@
     }
     .brand-text span { font-size: 11px; color: var(--gold-200); font-weight: 600; display: block; }
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .brand-text { min-width: 0; flex: 1 1 auto; }
+    @media (max-width: 640px) {
+      .topbar { flex-wrap: wrap; gap: 8px 10px; padding: 10px 12px; }
+      .brand { flex: 1 1 100%; width: 100%; }
+      .brand-text h1 { font-size: clamp(11px, 3.1vw, 14px); white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+      .brand-text span { font-size: 10px; }
+      .topbar-actions { width: 100%; justify-content: flex-end; gap: 7px; }
+      .sync-pill { margin-right: auto; padding: 5px 9px; }
+      .icon-btn { width: 34px; height: 34px; }
+      .main { padding: 12px; }
+      .card { padding: 14px; }
+      .shortcut-grid { gap: 8px; }
+      .shortcut-btn { min-width: 0; padding: 10px 8px; gap: 8px; }
+      .shortcut-txt strong { font-size: 12px; }
+      .shortcut-txt span { font-size: 10px; }
+    }
     .sync-pill {
       display: inline-flex;
       align-items: center;
@@ -625,7 +641,7 @@
       aspect-ratio: 85.6 / 54;
       border-radius: 12px;
       overflow: hidden;
-      background: linear-gradient(135deg, #062E19 0%, #0F5132 52%, #177B4A 100%);
+      background: linear-gradient(135deg, #071A33 0%, #173B68 52%, #2868AC 100%);
       color: #fff;
       box-shadow: 0 6px 18px rgba(6, 40, 23, 0.25);
       border: 1.5px solid #D4AF37;
@@ -842,11 +858,19 @@
         display: flex;
         align-items: center;
         gap: 14px;
-        border-bottom: 2.5px solid #0B4628;
+        border-bottom: 2.5px solid #173B68;
         padding-bottom: 10px;
         margin-bottom: 14px;
       }
-      .print-kop-logo { width: 54px; height: 54px; object-fit: contain; }
+      .print-kop-logo {
+        width: 40px; height: 40px; flex: 0 0 40px;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+      }
+      .print-kop-logo img, .print-kop-logo svg {
+        display: block; width: 100% !important; height: 100% !important;
+        max-width: 100% !important; max-height: 100% !important; object-fit: contain;
+      }
       .print-report-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 9.5pt; }
       .print-report-table th, .print-report-table td { border: 1px solid #CBD5E1; padding: 5px 7px; }
       .print-report-table th { background: #E6F4EC; color: #0B4628; }
@@ -885,7 +909,6 @@
 
       <div class="login-footer">
         <div>Akses khusus pengelola • Generus Dexsel</div>
-        <button class="link-btn" id="btn-login-gas-setup">Hubungkan URL Database Email (Apps Script)</button>
       </div>
     </div>
   </div>
@@ -973,19 +996,19 @@
 
     // Opsional: Tempel URL Web App Google Apps Script Anda di sini sebelum deploy ke Blogspot
     // agar setiap pengurus yang membuka link langsung terhubung ke database email Anda.
-    const DEFAULT_GAS_URL = '';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxwzSc_8vo0hy1Yc58VYNsRvecjUfdrQXZv5RAFsCTeJkzipjJo4GZkIHiHAr6CCZtk/exec';
 
     const STORAGE_KEY = 'generus_dexsel_absensi_v1';
     const DESA_LIST = ['Desa Selatan'];
     const SABUK_LIST = ['Pra Remaja', 'Remaja', 'Usia Mandiri'];
 
     // Default Logo SVG (Emblem GENERUS DEXSEL)
-    const DEFAULT_LOGO_SVG = `<img src="logo-dexsel.png" alt="Logo Generus Dexsel" style="width:100%;height:100%;object-fit:contain;"/>`;
+    const DEFAULT_LOGO_SVG = `<div style="font-weight:900;color:#102B50;font-size:13px;text-align:center;letter-spacing:-.5px;">GENERUS<br/>DEXSEL</div>`;
 
     const DEFAULT_KTA_DECOR_SVG = `<svg class="kta-decor-svg" viewBox="0 0 400 250" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="360" cy="30" r="110" fill="rgba(212,175,55,0.12)"/>
       <circle cx="40" cy="230" r="95" fill="rgba(255,255,255,0.06)"/>
-      <path d="M0 190 Q160 140 400 205 L400 250 L0 250 Z" fill="rgba(6,40,23,0.38)"/>
+      <path d="M0 190 Q160 140 400 205 L400 250 L0 250 Z" fill="rgba(7,26,51,0.42)"/>
       <line x1="0" y1="4" x2="400" y2="4" stroke="rgba(212,175,55,0.55)" stroke-width="2"/>
     </svg>`;
 
@@ -1027,14 +1050,12 @@
           adminUnlock: false
         },
         wilayah: [
-          { id: 'WIL-KDS', desa: 'Desa Selatan', nama: 'Kandangserang' },
+          { id: 'WIL-KDS', desa: 'Desa Selatan', nama: 'Kandang Serang' },
           { id: 'WIL-BYM', desa: 'Desa Selatan', nama: 'Banyumatis' },
           { id: 'WIL-SBW', desa: 'Desa Selatan', nama: 'Sabarwangi' },
           { id: 'WIL-SJT', desa: 'Desa Selatan', nama: 'Sangkanjoyo Timur' },
           { id: 'WIL-SJB', desa: 'Desa Selatan', nama: 'Sangkanjoyo Barat' },
-          { id: 'WIL-PDB', desa: 'Desa Selatan', nama: 'Podosari Barat' },
-          { id: 'WIL-PDT', desa: 'Desa Selatan', nama: 'Podosari Timur' },
-          { id: 'WIL-KTR', desa: 'Desa Selatan', nama: 'Kutorojo' }
+          { id: 'WIL-PDS', desa: 'Desa Selatan', nama: 'Podosari' }
         ],
         members: [],
         attendance: [],
@@ -1063,6 +1084,7 @@
     }
 
     let state = loadState();
+    state.settings.gasUrl = DEFAULT_GAS_URL;
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('api')) {
       state.settings.gasUrl = urlParams.get('api').trim();
@@ -1444,30 +1466,6 @@
       if (/^\d$/.test(e.key)) pushPinDigit(e.key);
       else if (e.key === 'Backspace') { pinBuffer = pinBuffer.slice(0, -1); renderPinDots(false); }
       else if (e.key === 'Enter') attemptLogin();
-    });
-
-    document.getElementById('btn-login-gas-setup').addEventListener('click', () => {
-      openModal(`
-        <div class="modal-head">
-          <h3 class="card-title">Hubungkan Database Email</h3>
-          <button class="modal-close" onclick="closeModal()">&#x2715;</button>
-        </div>
-        <p class="card-sub" style="margin-bottom:12px;">Tempel URL Web App Google Apps Script Anda di bawah ini agar data anggota &amp; absensi sinkron di semua HP.</p>
-        <div class="field" style="margin-bottom:14px;">
-          <label>URL Google Apps Script Web App</label>
-          <input class="input" id="login-gas-input" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(state.settings.gasUrl)}" />
-        </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
-          <button class="btn btn-primary" id="save-login-gas-btn">Simpan URL</button>
-        </div>
-      `);
-      document.getElementById('save-login-gas-btn').onclick = () => {
-        state.settings.gasUrl = document.getElementById('login-gas-input').value.trim();
-        saveState();
-        closeModal();
-        showToast('URL Database Email disimpan!');
-      };
     });
 
     document.getElementById('btn-logout').addEventListener('click', () => {
@@ -2124,7 +2122,7 @@
                       <div class="avatar">${m.photo ? `<img src="${m.photo}" alt="${esc(m.nama)}"/>` : esc(initials)}</div>
                       <div class="member-meta">
                         <h4>${esc(m.nama)} ${m.status === 'Non-Aktif' ? '<span class="badge badge-alpa">Non-Aktif</span>' : ''}</h4>
-                        <p>${esc(m.id)} &bull; ${esc(m.desa)} &bull; ${esc(m.wilayah)} ${m.gender ? '&bull; ' + esc(m.gender) : ''} ${m.sabuk ? '&bull; ' + esc(m.sabuk) : ''}</p>
+                        <p>${esc(m.id)} &bull; ${esc(m.desa)} &bull; ${esc(m.wilayah)} ${m.sabuk ? '&bull; Jenjang ' + esc(m.sabuk) : ''}</p>
                       </div>
                     </div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -2222,24 +2220,6 @@
 
         <div class="controls-row cols-2">
           <div class="field">
-            <label>Gender</label>
-            <select class="select" id="m-gender">
-              <option value="" ${!existing || !existing.gender ? 'selected' : ''}>- Pilih gender -</option>
-              <option value="Perempuan" ${existing && existing.gender === 'Perempuan' ? 'selected' : ''}>Perempuan</option>
-              <option value="Laki-laki" ${existing && existing.gender === 'Laki-laki' ? 'selected' : ''}>Laki-laki</option>
-              <option value="Perlu konfirmasi" ${existing && existing.gender === 'Perlu konfirmasi' ? 'selected' : ''}>Perlu konfirmasi</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Jenjang</label>
-            <select class="select" id="m-sabuk">
-              ${SABUK_LIST.map(sb => `<option value="${esc(sb)}" ${(existing ? existing.sabuk : 'Usia Mandiri') === sb ? 'selected' : ''}>${esc(sb)}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-
-        <div class="controls-row cols-2">
-          <div class="field">
             <label>Desa *</label>
             <select class="select" id="m-desa">
               ${DESA_LIST.map(d => `<option value="${esc(d)}" ${initDesa === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
@@ -2252,7 +2232,13 @@
         </div>
 
         <div class="controls-row cols-3">
-
+          <div class="field">
+            <label>Jenjang</label>
+            <select class="select" id="m-sabuk">
+              <option value="">- Pilih -</option>
+              ${SABUK_LIST.map(sb => `<option value="${esc(sb)}" ${existing && existing.sabuk === sb ? 'selected' : ''}>${esc(sb)}</option>`).join('')}
+            </select>
+          </div>
           <div class="field">
             <label>No. HP / Wali</label>
             <input class="input" id="m-hp" value="${esc(existing ? existing.noHp : '')}" placeholder="08..." />
@@ -2358,7 +2344,6 @@
           nama,
           desa,
           wilayah,
-          gender: document.getElementById('m-gender').value,
           sabuk: document.getElementById('m-sabuk').value,
           noHp: document.getElementById('m-hp').value.trim(),
           status: document.getElementById('m-status').value,
@@ -2486,7 +2471,7 @@
               <div class="kta-id-pill">${esc(m.id)}</div>
               <div><strong>Desa:</strong> ${esc(m.desa)}</div>
               <div><strong>Wilayah:</strong> ${esc(m.wilayah)}</div>
-              ${m.sabuk ? `<div><strong>Sabuk:</strong> ${esc(m.sabuk)}</div>` : ''}
+              ${m.sabuk ? `<div><strong>Jenjang:</strong> ${esc(m.sabuk)}</div>` : ''}
             </div>
             <div class="kta-qr-box">${qrSvg}</div>
           </div>
@@ -2920,7 +2905,7 @@
             <div class="print-kop">
               <div class="print-kop-logo">${getLogoHtml()}</div>
               <div>
-                <h2 style="color:#0B4628;margin:0;">${esc(state.settings.orgTitle)}</h2>
+                <h2 style="color:#173B68;margin:0;">${esc(state.settings.orgTitle)}</h2>
                 <div style="font-size:10pt;">Laporan Kehadiran Latihan Pencak Silat &bull; ${esc(formatDateIndo(reportFilters.dateStart))}</div>
                 <div style="font-size:9pt;color:#526A5D;">Filter: ${esc(reportFilters.desa)} / ${esc(reportFilters.wilayah)}</div>
               </div>
@@ -3158,8 +3143,8 @@
     // ================= DEMO DATA HELPER =================
     function loadDemoData() {
       const samples = [
-        ['DEX-001', 'Ahmad Fauzi', 'Desa Selatan', 'Kandangserang', 'Remaja'],
-        ['DEX-002', 'Bagas Pratama', 'Desa Selatan', 'Kandangserang', 'Pra Remaja'],
+        ['DEX-001', 'Ahmad Fauzi', 'Desa Selatan', 'Kandang Serang', 'Remaja'],
+        ['DEX-002', 'Bagas Pratama', 'Desa Selatan', 'Kandang Serang', 'Pra Remaja'],
         ['DEX-003', 'Rizky Ramadhan', 'Desa Selatan', 'Banyumatis', 'Usia Mandiri'],
         ['DEX-004', 'Dimas Saputra', 'Desa Selatan', 'Banyumatis', 'Remaja'],
         ['DEX-005', 'Ilham Maulana', 'Desa Selatan', 'Sabarwangi', 'Pra Remaja'],
