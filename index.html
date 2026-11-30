@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Absensi ASAD" />
-  <meta name="description" content="Aplikasi Absensi & KTA Pencak Silat GENERUS DEXSEL" />
+  <meta name="description" content="Aplikasi Absensi & KTA Generus DEXSEL" />
   <title>Absensi Pengajian Muda Mudi Desa Selatan</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -1095,6 +1095,16 @@
       if (safeState.settings) safeState.settings.pin = '';
       localStorage.setItem(STORAGE_KEY, JSON.stringify(safeState));
       updateSyncUI();
+    }
+
+    // One-time KTA template refresh. Preserve all records and user settings except the old
+    // uploaded KTA background, whose baked-in wording cannot be edited as live text.
+    if (state.settings.ktaTemplateRevision !== 'generus-kta-2026-12-01-v3') {
+      state.settings.ktaBgDataUrl = '';
+      state.settings.ktaShowDefaultHeader = true;
+      state.settings.ktaDarkText = false;
+      state.settings.ktaTemplateRevision = 'generus-kta-2026-12-01-v3';
+      saveState();
     }
 
     // Runtime UI state
@@ -2457,7 +2467,7 @@
               <div class="kta-head-logo">${getLogoHtml()}</div>
               <div class="kta-head-title">
                 <strong>${esc(s.orgTitle || 'GENERUS DEXSEL')}</strong>
-                <span>KARTU TANDA GENERUS</span>
+                <span>KARTU TANDA ANGGOTA GENERUS</span>
               </div>
             </div>
           ` : '<div class="kta-layer" style="height:18%;"></div>'}
@@ -2742,7 +2752,7 @@
       const data = computeReportData();
       const s = data.stats;
 
-      const desaCompareBars = state.wilayah.map(w => {
+      const wilayahCompareBars = state.wilayah.map(w => {
         const ds = getDailyStats(reportFilters.dateStart, 'Semua', w.nama);
         const p = pct(ds.hadir, ds.total);
         return `
@@ -2814,8 +2824,8 @@
             ${buildPieChartHtml(s)}
           </div>
           <div class="card">
-            <div class="card-header"><div class="card-title">Perbandingan Antar Desa (${esc(reportFilters.dateStart)})</div></div>
-            ${desaCompareBars}
+            <div class="card-header"><div class="card-title">Perbandingan Antar Wilayah (${esc(reportFilters.dateStart)})</div></div>
+            ${wilayahCompareBars}
           </div>
         </div>
 
